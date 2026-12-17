@@ -1,366 +1,1169 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>green games</title>
-  <style>
-    :root {
-      --bg-dark: #061009;
-      --bg-card: #0c1f12;
-      --bg-input: #050c07;
-      --border-color: #184226;
-      --green-primary: #10b981;
-      --green-hover: #059669;
-      --green-glow: rgba(16, 185, 129, 0.25);
-      --text-main: #ecfdf5;
-      --text-muted: #86efac;
-      --danger: #ef4444;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>munti games</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    header {
-      background-color: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
-      padding: 1rem 2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--green-primary);
-      cursor: pointer;
-    }
-
-    nav {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    nav button {
-      background: transparent;
-      border: 1px solid transparent;
-      color: var(--text-main);
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    nav button:hover, nav button.active {
-      background-color: rgba(16, 185, 129, 0.15);
-      border-color: var(--green-primary);
-      color: var(--green-primary);
-    }
-
-    main {
-      max-width: 1100px;
-      width: 100%;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-      flex: 1;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      margin-bottom: 0.5rem;
-      color: var(--green-primary);
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      margin-bottom: 1rem;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 0.5rem;
-    }
-
-    p {
-      color: #a7f3d0;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-    }
-
-    .btn {
-      background-color: var(--green-primary);
-      color: #022c22;
-      border: none;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background-color: var(--green-hover);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--green-primary);
-      color: var(--green-primary);
-    }
-
-    .btn-danger {
-      background-color: var(--danger);
-      color: white;
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 0.7rem;
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .game-tile {
-      background-color: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .game-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 0.4rem;
-    }
-
-    .game-meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-
-    #player-wrapper {
-      display: none;
-      margin-bottom: 2rem;
-    }
-
-    .player-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background-color: var(--bg-input);
-      padding: 0.75rem 1rem;
-      border: 1px solid var(--border-color);
-      border-bottom: none;
-      border-radius: 10px 10px 0 0;
-    }
-
-    #game-frame-container {
-      width: 100%;
-      height: 600px;
-      background: #000;
-      border: 1px solid var(--border-color);
-      border-radius: 0 0 10px 10px;
-    }
-
-    #game-iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem;
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      margin-bottom: 0.5rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border-color);
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0b0b12;color:#fff;min-height:100vh}
+header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#141421;border-bottom:1px solid #29293d;position:sticky;top:0;z-index:5}
+.logo{color:#c084fc;font-size:25px;font-weight:bold}
+button,.button{border:0;padding:11px 16px;border-radius:8px;background:#9333ea;color:#fff;cursor:pointer;margin:4px;font-weight:600}
+button:hover,.button:hover{background:#7e22ce}
+button.secondary{background:#303047}
+button.danger{background:#b42336}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#171725;color:#fff;border:1px solid #38384b;border-radius:8px}
+.container{max-width:1100px;margin:32px auto;padding:18px}
+.hero{text-align:center;padding:58px 20px;background:#171725;border-radius:18px}
+.hero h1{font-size:clamp(32px,6vw,46px);color:#c084fc;margin-bottom:14px}
+.panel{background:#171725;border:1px solid #303047;padding:20px;border-radius:13px;margin-top:20px}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px}
+.stat,.item,.game{background:#242438;padding:16px;border-radius:10px}
+.stat h2{color:#c084fc;margin-top:9px}
+.muted{color:#aaa}
+.item,.game{margin:10px 0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+.tabs button.active{background:#c084fc;color:#171725}
+.game iframe{width:100%;height:min(72vh,720px);border:0;border-radius:10px;background:#fff}
+.game-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.status{padding:10px 12px;border-radius:8px;background:#242438;margin:10px 0;color:#ddd;white-space:pre-wrap}
+small{color:#aaa}
+footer{text-align:center;padding:30px;color:#777}
+label{display:block;margin-top:8px;color:#ccc}
+hr{border:0;border-top:1px solid #38384b;margin:14px 0}
+#gameFrame:fullscreen{width:100vw;height:100vh;border:0;border-radius:0;background:#000}
+#gameFrame:-webkit-full-screen{width:100vw;height:100vh}
+</style>
 </head>
+
 <body>
+<header>
+  <div class="logo" id="brand">ichmet games</div>
+  <div>
+    <button class="secondary" onclick="showPage('home')">Home</button>
+    <button class="secondary" onclick="showPage('games')">Games</button>
+    <button class="secondary" onclick="showPage('account')">Player Account</button>
+    <button id="playerLogoutBtn" class="hidden secondary" onclick="playerLogout()">Player Logout</button>
+    <button id="ownerDashboardBtn" class="hidden" onclick="returnToOwnerDashboard()">Owner Dashboard</button>
+    <button id="ownerLoginBtn" onclick="openOwnerLogin()">Owner Login</button>
+    <button id="ownerLogoutBtn" class="hidden" onclick="ownerLogout()">Logout</button>
+  </div>
+</header>
 
-  <header>
-    <div class="logo" id="site-brand">green games</div>
-    <nav>
-      <button id="nav-home" class="active">Home</button>
-      <button id="nav-games">Games</button>
-      <button id="nav-account">Player Account</button>
-      <button id="nav-dashboard">Owner Dashboard</button>
-    </nav>
-  </header>
+<main class="container">
 
-  <main>
-    <section id="sec-home" class="section active">
-      <div class="card">
-        <h1 id="welcome-title">green games</h1>
-        <p>Welcome to the official website! Play built-in games or upload your own HTML games in the Owner Dashboard.</p>
-        <button class="btn" id="hero-play-btn">Play Games</button>
-      </div>
-      <div class="card">
-        <h2>Latest Announcements</h2>
-        <div id="announcements-list">No announcements yet.</div>
-      </div>
-    </section>
+<section id="homePage">
+  <div class="hero">
+    <h1 id="publicTitle">munti games</h1>
+    <p id="publicDescription">Welcome to the official website!</p>
+    <div style="margin-top:18px">
+      <button onclick="showPage('games')">Play Games</button>
+    </div>
+  </div>
 
-    <section id="sec-games" class="section">
-      <div id="player-wrapper">
-        <div class="player-toolbar">
-          <strong id="active-game-title" style="color: var(--green-primary);">Playing Game</strong>
-          <div style="display: flex; gap: 0.5rem;">
-            <button class="btn btn-outline" id="btn-fullscreen">Fullscreen</button>
-            <button class="btn btn-danger" id="btn-close-game">Close game</button>
-          </div>
-        </div>
-        <div id="game-frame-container">
-          <iframe id="game-iframe"></iframe>
-        </div>
-      </div>
+  <section class="panel">
+    <h2>Latest Announcements</h2>
+    <div id="publicAnnouncements" class="muted">Loading announcements...</div>
+  </section>
+</section>
 
-      <div class="card">
-        <h2>Games</h2>
-        <p>Choose a game to play. Uploaded games save automatically to your browser.</p>
-        <div class="games-grid" id="games-grid"></div>
-      </div>
-    </section>
+<section id="accountPage" class="hidden">
+  <h1>Player Account</h1>
+  <p class="muted">Create an account with an email address, including a school email, or sign in to an existing account.</p>
 
-    <section id="sec-account" class="section">
-      <div class="card">
-        <h2>Player Account</h2>
-        <div class="form-group">
-          <label for="player-name-input">Display name (max 10 characters)</label>
-          <input type="text" id="player-name-input" maxlength="10" placeholder="Player1" />
-        </div>
-        <button class="btn" id="btn-save-name">Save name</button>
-        <p id="profile-status" style="margin-top: 0.75rem; color: var(--green-primary);"></p>
-      </div>
-    </section>
+  <div id="accountSignedOut" class="panel">
+    <div class="tabs">
+      <button id="signupTab" class="active" onclick="setAccountMode('signup')">Sign up</button>
+      <button id="signinTab" class="secondary" onclick="setAccountMode('signin')">Log in</button>
+    </div>
+    <div id="signupFields">
+      <label>Your display name (max 10 characters)</label>
+      <input id="signupName" maxlength="10" autocomplete="nickname" placeholder="Choose a name">
+      <label>Email address</label>
+      <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label>Password (at least 6 characters)</label>
+      <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Create a password">
+      <button id="signupButton" onclick="playerSignUp()">Create account</button>
+    </div>
+    <div id="signinFields" class="hidden">
+      <label>Email address</label>
+      <input id="signinEmail" type="email" autocomplete="email" placeholder="you@example.com">
+      <label>Password</label>
+      <input id="signinPassword" type="password" autocomplete="current-password" placeholder="Your password">
+      <button id="signinButton" onclick="playerSignIn()">Log in</button>
+    </div>
+    <p class="muted" style="margin-top:12px">If email confirmation is enabled, check your inbox before logging in. Your password is handled by Supabase and is not visible to the website owner.</p>
+  </div>
+<!-- ONLINE PLAYERS -->
+<section id="onlinePlayersSection" class="owner-section">
+  <h2>Online Players</h2>
+  <p>Currently online: <strong id="onlinePlayerCount">0</strong></p>
+  <div id="onlinePlayersList">
+    <p>Loading online players...</p>
+  </div>
+</section>
+  <div id="accountSignedIn" class="panel hidden">
+    <h2>You're signed in</h2>
+    <p id="accountEmail" class="muted"></p>
+    <label>Display name (max 10 characters)</label>
+    <input id="profileName" maxlength="10" placeholder="Your display name">
+    <button onclick="savePlayerProfile()">Save name</button>
+    <button class="secondary" onclick="showPage('games')">Go to Games</button>
+    <button class="secondary" onclick="playerLogout()">Log out</button>
+  </div>
+</section>
 
-    <section id="sec-dashboard" class="section">
-      <div id="owner-login-card" class="card">
-        <h2>Owner Login</h2>
-        <p>Default owner code: <strong>admin123</strong></p>
-        <div class="form-group">
-          <label for="owner-pass-input">Owner code</label>
-          <input type="password" id="owner-pass-input" placeholder="Enter admin123" />
-        </div>
-        <button class="btn" id="btn-owner-login">Log in</button>
-      </div>
+<section id="gamesPage" class="hidden">
+  <h1>Games</h1>
+  <p class="muted">Choose a game to play.</p>
 
-      <div id="owner-panel" style="display: none;">
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-            <h2 style="border: none; margin: 0;">OWNER DASHBOARD</h2>
-            <button class="btn btn-outline" id="btn-owner-logout">Logout</button>
-          </div>
+  <div id="gamesList" class="grid"></div>
 
-          <h2>Upload a game</h2>
-          <div class="form-group">
-            <label for="new-game-title">Game title</label>
-            <input type="text" id="new-game-title" placeholder="My Custom Game" />
-          </div>
-          <div class="form-group">
-            <label for="new-game-file">Game file (.html or .txt)</label>
-            <input type="file" id="new-game-file" accept=".html,.htm,.txt" />
-          </div>
-          <button class="btn" id="btn-upload-game">Upload game</button>
-        </div>
+  <section id="gamePlayer" class="panel hidden">
+    <div class="game-actions">
+      <h2 id="playingTitle">Game</h2>
+      <button onclick="fullscreenGame()">⛶ Fullscreen</button>
+      <button class="secondary" onclick="closeGame()">Close game</button>
+    </div>
 
-        <div class="card">
-          <h2>Published games</h2>
-          <div id="owner-games-list"></div>
-        </div>
+    <div id="gameLoading" class="status hidden">Loading game...</div>
 
-        <div class="card">
-          <h2>Publish announcement</h2>
-          <div class="form-group">
-            <textarea id="announcement-text" rows="3" placeholder="Write an update..."></textarea>
-          </div>
-          <button class="btn" id="btn-post-announcement">Publish</button>
-        </div>
+    <iframe
+      id="gameFrame"
+      title="Game player"
+      allow="fullscreen; gamepad; autoplay"
+      allowfullscreen>
+    </iframe>
 
-        <div class="card">
-          <h2>Website settings</h2>
-          <div class="form-group">
-            <label for="setting-site-name">Website name</label>
-            <input type="text" id="setting-site-name" />
-          </div>
-          <div class="form-group">
-            <label for="setting-owner-code">New owner code (optional)</label>
-            <input type="password" id="setting-owner-code" placeholder="Leave blank to keep current" />
-          </div>
-          <button class="btn" id="btn-save-settings">Save settings</button>
-        </div>
-      </div>
-    </section>
-  </main>
+    <p class="muted">Cloud saves sync to your player account for games that use the Ichmet save keys (ichmet_save_...).</p>
+  </section>
+</section>
 
-  <footer>green games 2026</footer>
+<section id="adminPage" class="hidden">
+  <h1>OWNER DASHBOARD</h1>
+  <p class="muted">Manage games, announcements and view player activity.</p>
 
-  <script>
-    const DB_NAME = "GreenGamesStorage_v2";
-    const STORE_NAME = "games";
-    let db = null;
+  <div class="grid">
+    <div class="stat"><p>Registered members</p><h2 id="memberCount">—</h2></div>
+    <div class="stat"><p>Published games</p><h2 id="gameCount">—</h2></div>
+    <div class="stat"><p>Player activity records</p><h2 id="activityCount">—</h2></div>
+  </div>
 
+  <div class="tabs">
+    <button class="active" data-tab="adminGames" onclick="adminTab('adminGames',this)">Games</button>
+    <button data-tab="adminPlayers" onclick="adminTab('adminPlayers',this)">Players</button>
+    <button data-tab="adminNews" onclick="adminTab('adminNews',this)">Announcements</button>
+    <button data-tab="adminSettings" onclick="adminTab('adminSettings',this)">Settings</button>
+  </div>
+
+  <section id="adminGames" class="panel">
+    <h2>Upload a game</h2>
+    <p class="muted">Upload an HTML or TXT game file.</p>
+
+    <label>Game title</label>
+    <input id="gameTitle" maxlength="40" placeholder="e.g. Space Waves">
+
+    <label>Game file (.html or .txt)</label>
+    <input id="gameFile" type="file" accept=".html,.txt,text/html,text/plain">
+
+    <button id="uploadButton" onclick="uploadGame()">Upload game</button>
+    <div id="uploadStatus" class="status hidden"></div>
+
+    <hr>
+    <h2>Published games</h2>
+    <div id="adminGamesList"></div>
+  </section>
+
+  <section id="adminPlayers" class="panel hidden">
+    <h2>Player activity</h2>
+    <p class="muted">This shows activity rows written by authenticated players.</p>
+    <button class="secondary" onclick="loadPlayers()">Refresh</button>
+    <div id="playersList"></div>
+
+    <hr>
+    <h2>Send a game effect</h2>
+    <p class="muted">The game must support the command listener before it can react.</p>
+    <label>Player user ID</label>
+    <input id="trollUserId" placeholder="Player UUID">
+    <label>Effect</label>
+    <select id="trollCommand">
+      <option value="confetti">Confetti</option>
+      <option value="screen_shake">Screen shake</option>
+      <option value="invert_colors">Invert colors</option>
+    </select>
+    <button onclick="sendTroll()">Queue effect</button>
+  </section>
+
+  <section id="adminNews" class="panel hidden">
+    <h2>Publish announcement</h2>
+    <input id="announcementTitle" maxlength="100" placeholder="Announcement title">
+    <textarea id="announcementContent" rows="4" placeholder="Write announcement..."></textarea>
+    <button onclick="publishAnnouncement()">Publish</button>
+    <div id="adminAnnouncements"></div>
+  </section>
+
+  <section id="adminSettings" class="panel hidden">
+    <h2>Website settings</h2>
+    <p class="muted">These settings are stored in this browser. Owner code is requested for every save.</p>
+    <input id="settingName" maxlength="40" placeholder="Website name">
+    <textarea id="settingDescription" rows="3" placeholder="Website description"></textarea>
+    <button onclick="saveSettings()">Save settings</button>
+    <p id="settingsMessage" class="muted"></p>
+  </section>
+</section>
+
+<div id="message" class="status hidden" role="status"></div>
+</main>
+
+<footer>munti games © 2026</footer>
+
+<script>
+const SUPABASE_URL = "https://vwvlmffsyqiumxxgulgf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_om_apIe9ExPLUQi0FwaNIg_bEiHPM1p";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+// This must match the bucket created in your Supabase project.
+const GAME_BUCKET = "zaki-games";
+// Private bucket for player-specific progress. Create it using the SQL below.
+const SAVE_BUCKET = "player-saves";
+
+let currentGameUrl = null;
+let currentSavePath = null;
+let saveInterval = null;
+let saveBusy = false;
+let activityChannel = null;
+let commandChannel = null;
+let isOwner = false;
+let currentUser = null;
+let accountMode = "signup";
+
+let localSettings = JSON.parse(
+  localStorage.getItem("munti_settings") ||
+  '{"name":"munti games","description":"välkommen!"}'
+);
+
+function message(text,isError=false){
+  const el=document.getElementById("message");
+  el.textContent=text;
+  el.classList.remove("hidden");
+  el.style.border=isError?"1px solid #b42336":"1px solid #38384b";
+}
+
+function clearMessage(){
+  document.getElementById("message").classList.add("hidden");
+}
+
+/* OWNER ACTION CONFIRMATION
+   This is a front-end confirmation only. A code embedded in public HTML
+   can be discovered, so server-side verification is required for real security. */
+const OWNER_ACTION_CODE = "0406";
+
+function requireOwnerCode(actionName){
+  if(!isOwner){
+    message("Only the owner can "+actionName+".",true);
+    return false;
+  }
+
+  const entered=prompt("Enter owner code to "+actionName+":");
+  if(entered===null)return false;
+  if(entered!==OWNER_ACTION_CODE){
+    message("Incorrect owner code. No changes were made.",true);
+    return false;
+  }
+  return true;
+}
+
+function showPage(page){
+  if(page==="admin"&&!isOwner){
+    message("Please sign in with the owner account first.",true);
+    return;
+  }
+  if(page==="games"&&!currentUser&&!isOwner){
+    message("Please create a player account or log in to play games.",true);
+    page="account";
+  }
+
+  ["homePage","gamesPage","adminPage","accountPage"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  const id=page==="home"?"homePage":page==="games"?"gamesPage":page==="account"?"accountPage":"adminPage";
+  document.getElementById(id).classList.remove("hidden");
+
+  clearMessage();
+
+  if(page==="games")loadGames();
+  if(page==="account")renderAccount();
+}
+
+// Keeps the existing owner session alive while moving between public pages
+// and the dashboard. No logout or second login is needed.
+function returnToOwnerDashboard(){
+  if(!isOwner){
+    message("Owner login is required.",true);
+    return;
+  }
+  showPage("admin");
+  loadDashboard();
+}
+
+function setOwnerNavigation(enabled){
+  document.getElementById("ownerDashboardBtn").classList.toggle("hidden",!enabled);
+  document.getElementById("ownerLoginBtn").classList.toggle("hidden",enabled);
+  document.getElementById("ownerLogoutBtn").classList.toggle("hidden",!enabled);
+}
+
+function adminTab(id,button){
+  ["adminGames","adminPlayers","adminNews","adminSettings"].forEach(x=>{
+    document.getElementById(x).classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+
+  document.querySelectorAll(".tabs button").forEach(x=>{
+    x.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  if(id==="adminPlayers")loadPlayers();
+  if(id==="adminGames")loadAdminGames();
+  if(id==="adminNews")loadAnnouncements(true);
+}
+
+/* OWNER LOGIN */
+
+async function openOwnerLogin(){
+  const email=prompt("Owner email:");
+  if(email===null)return;
+
+  const password=prompt("Owner password:");
+  if(password===null)return;
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    message("Login failed: "+error.message,true);
+    return;
+  }
+
+  const {data:isOwnerResult,error:rpcError}=await db.rpc("is_owner");
+
+  if(rpcError||isOwnerResult!==true){
+    await db.auth.signOut();
+    message("This account does not have owner permissions.",true);
+    return;
+  }
+
+  isOwner=true;
+  currentUser=(await db.auth.getUser()).data.user;
+
+  setOwnerNavigation(true);
+  renderAccount();
+
+  showPage("admin");
+  await loadDashboard();
+  subscribeRealtime();
+
+  message("Owner login successful.");
+}
+
+async function ownerLogout(){
+  if(activityChannel)await db.removeChannel(activityChannel);
+  if(commandChannel)await db.removeChannel(commandChannel);
+
+  isOwner=false;
+  currentUser=null;
+  await db.auth.signOut();
+
+  setOwnerNavigation(false);
+  renderAccount();
+
+  showPage("home");
+  message("Logged out.");
+}
+
+/* PLAYER ACCOUNTS */
+
+function setAccountMode(mode){
+  accountMode=mode;
+  document.getElementById("signupFields").classList.toggle("hidden",mode!=="signup");
+  document.getElementById("signinFields").classList.toggle("hidden",mode!=="signin");
+  document.getElementById("signupTab").classList.toggle("active",mode==="signup");
+  document.getElementById("signinTab").classList.toggle("active",mode==="signin");
+  document.getElementById("signupTab").classList.toggle("secondary",mode!=="signup");
+  document.getElementById("signinTab").classList.toggle("secondary",mode!=="signin");
+}
+
+function renderAccount(){
+  const signedIn=!!currentUser;
+  document.getElementById("accountSignedOut").classList.toggle("hidden",signedIn);
+  document.getElementById("accountSignedIn").classList.toggle("hidden",!signedIn);
+  document.getElementById("playerLogoutBtn").classList.toggle("hidden",!signedIn||isOwner);
+  if(signedIn){
+    document.getElementById("accountEmail").textContent=currentUser.email||"Signed-in account";
+    loadPlayerProfile();
+  }
+}
+
+async function ensurePlayerProfile(displayName){
+  if(!currentUser)return;
+  const {data,error}=await db.from("profiles").upsert({
+    id:currentUser.id,
+    display_name:displayName||null
+  },{onConflict:"id"}).select("id,display_name").single();
+  if(error)throw error;
+  return data;
+}
+
+async function loadPlayerProfile(){
+  if(!currentUser)return;
+  const {data,error}=await db.from("profiles")
+    .select("display_name")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+  if(error){message("Could not load your profile: "+error.message,true);return;}
+  document.getElementById("profileName").value=data?.display_name||"";
+}
+
+async function playerSignUp(){
+  const name=document.getElementById("signupName").value.trim();
+  const email=document.getElementById("signupEmail").value.trim();
+  const password=document.getElementById("signupPassword").value;
+  if(!name||name.length>10){message("Choose a display name from 1 to 10 characters.",true);return;}
+  if(!email||!password){message("Enter your email and a password.",true);return;}
+  if(password.length<6){message("Your password must be at least 6 characters.",true);return;}
+
+  const button=document.getElementById("signupButton");
+  button.disabled=true;
+  const {data,error}=await db.auth.signUp({
+    email,
+    password,
+    options:{data:{display_name:name}}
+  });
+  button.disabled=false;
+  if(error){message("Sign-up failed: "+error.message,true);return;}
+
+  if(data.session){
+    currentUser=data.user;
+    try{await ensurePlayerProfile(name);}catch(profileError){message("Account created, but profile setup failed: "+profileError.message,true);return;}
+    await refreshSignedInState();
+    showPage("account");
+    message("Account created successfully. You are now signed in.");
+  }else{
+    message("Account created. Check your email for a confirmation link, then return here and log in.");
+    setAccountMode("signin");
+    document.getElementById("signinEmail").value=email;
+  }
+}
+
+async function playerSignIn(){
+  const email=document.getElementById("signinEmail").value.trim();
+  const password=document.getElementById("signinPassword").value;
+  if(!email||!password){message("Enter your email and password.",true);return;}
+  const button=document.getElementById("signinButton");
+  button.disabled=true;
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  button.disabled=false;
+  if(error){message("Login failed: "+error.message,true);return;}
+  currentUser=data.user;
+  await refreshSignedInState();
+  showPage("account");
+  message("Welcome back!");
+}
+
+async function savePlayerProfile(){
+  if(!currentUser){message("Please log in first.",true);return;}
+  const name=document.getElementById("profileName").value.trim();
+  if(!name||name.length>10){message("Your display name must be 1 to 10 characters.",true);return;}
+  try{
+    await ensurePlayerProfile(name);
+    message("Display name saved.");
+  }catch(error){message("Could not save your name: "+error.message,true);}
+}
+
+async function refreshSignedInState(){
+  const {data:{user}}=await db.auth.getUser();
+  currentUser=user||null;
+  if(currentUser){
+    const {data:isOwnerResult}=await db.rpc("is_owner");
+    isOwner=isOwnerResult===true;
+  }else{
+    isOwner=false;
+  }
+  setOwnerNavigation(isOwner);
+  renderAccount();
+}
+
+async function playerLogout(){
+  await saveGameProgress();
+  if(saveInterval){clearInterval(saveInterval);saveInterval=null;}
+  if(activityChannel)await db.removeChannel(activityChannel);
+  if(commandChannel)await db.removeChannel(commandChannel);
+  const {error}=await db.auth.signOut();
+  if(error){message("Logout failed: "+error.message,true);return;}
+  currentUser=null;
+  isOwner=false;
+  setOwnerNavigation(false);
+  renderAccount();
+  showPage("home");
+  message("You have logged out.");
+}
+
+/* ANNOUNCEMENTS */
+
+async function loadAnnouncements(admin=false){
+  const {data,error}=await db.from("announcements")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    if(admin)message("Could not load announcements: "+error.message,true);
+    return;
+  }
+
+  const publicEl=document.getElementById("publicAnnouncements");
+  const adminEl=document.getElementById("adminAnnouncements");
+
+  publicEl.replaceChildren();
+  if(adminEl)adminEl.replaceChildren();
+
+  if(!data.length)publicEl.textContent="No announcements yet.";
+
+  data.forEach(a=>{
+    const item=document.createElement("div");
+    item.className="item";
+
+    const h=document.createElement("h3");
+    h.textContent=a.title;
+
+    const p=document.createElement("p");
+    p.textContent=a.content;
+
+    item.append(h,p);
+    publicEl.append(item);
+
+    if(adminEl){
+      const copy=item.cloneNode(true);
+      const del=document.createElement("button");
+
+      del.className="danger";
+      del.textContent="Delete";
+      del.onclick=()=>deleteAnnouncement(a.id);
+
+      copy.append(del);
+      adminEl.append(copy);
+    }
+  });
+}
+
+async function publishAnnouncement(){
+  if(!requireOwnerCode("publish an announcement"))return;
+
+  const title=document.getElementById("announcementTitle").value.trim();
+  const content=document.getElementById("announcementContent").value.trim();
+
+  if(!title||!content){
+    message("Enter both a title and announcement.",true);
+    return;
+  }
+
+  const {error}=await db.from("announcements").insert({
+    title,
+    content,
+    published:true
+  });
+
+  if(error){
+    message("Publish failed: "+error.message,true);
+    return;
+  }
+
+  document.getElementById("announcementTitle").value="";
+  document.getElementById("announcementContent").value="";
+
+  await loadAnnouncements(true);
+  message("Announcement published.");
+}
+
+async function deleteAnnouncement(id){
+  if(!isOwner||!confirm("Delete this announcement?"))return;
+  if(!requireOwnerCode("delete this announcement"))return;
+
+  const {error}=await db.from("announcements").delete().eq("id",id);
+
+  if(error){
+    message("Delete failed: "+error.message,true);
+    return;
+  }
+
+  await loadAnnouncements(true);
+}
+
+/* LOAD GAMES */
+
+async function loadGames(){
+  const {data,error}=await db.from("games")
+    .select("*")
+    .eq("published",true)
+    .order("created_at",{ascending:false});
+
+  const list=document.getElementById("gamesList");
+  list.replaceChildren();
+
+  if(error){
+    list.textContent="Could not load games: "+error.message;
+    return;
+  }
+
+  if(!data.length){
+    list.textContent="No games uploaded yet.";
+    return;
+  }
+
+  data.forEach(g=>{
+    const card=document.createElement("div");
+    card.className="game";
+
+    const title=document.createElement("h3");
+    title.textContent=g.title;
+
+    const play=document.createElement("button");
+    play.textContent="Play";
+    play.onclick=()=>playGame(g);
+
+    card.append(title,play);
+    list.append(card);
+  });
+}
+
+/* PLAY GAMES */
+
+async function playGame(game){
+  if(!currentUser&&!isOwner){
+    message("Please log in before playing.",true);
+    showPage("account");
+    return;
+  }
+  await saveGameProgress();
+  if(saveInterval){clearInterval(saveInterval);saveInterval=null;}
+  const frame=document.getElementById("gameFrame");
+  const player=document.getElementById("gamePlayer");
+  const loading=document.getElementById("gameLoading");
+
+  document.getElementById("playingTitle").textContent=game.title;
+
+  player.classList.remove("hidden");
+  loading.classList.remove("hidden");
+  loading.textContent="Loading "+game.title+"...";
+
+  frame.classList.add("hidden");
+  frame.src="about:blank";
+
+  if(currentGameUrl){
+    URL.revokeObjectURL(currentGameUrl);
+    currentGameUrl=null;
+  }
+
+  try{
+    // Download the file from the correct Supabase bucket.
+    const {data,error}=await db.storage
+      .from(GAME_BUCKET)
+      .download(game.file_path);
+
+    if(error)throw error;
+
+    const html=await data.text();
+
+    if(!html.trim()){
+      throw new Error("The game file is empty.");
+    }
+
+    // Add a base URL so relative game assets can load from storage.
+    const publicUrl=db.storage
+      .from(GAME_BUCKET)
+      .getPublicUrl(game.file_path).data.publicUrl;
+
+    const baseTag='<base href="'+publicUrl.replace(/[^/]*$/,"")+'">';
+
+    let gameHTML=html;
+    currentSavePath=currentUser ? currentUser.id+"/"+String(game.id)+".json" : null;
+    let savedState={};
+    if(currentSavePath){
+      const {data:saveFile,error:saveError}=await db.storage.from(SAVE_BUCKET).download(currentSavePath);
+      if(saveFile){
+        try{savedState=JSON.parse(await saveFile.text())||{};}catch(parseError){console.warn("Could not parse this player's save.",parseError);}
+      }else if(saveError && !/not found|object not found|404/i.test(saveError.message||"")){
+        console.warn("Could not load cloud save:",saveError.message);
+      }
+    }
+
+    // Restore only this game's namespaced keys before its own scripts run.
+    const safeState=JSON.stringify(savedState).replace(/</g,"\\u003c");
+    const restoreScript='<script>(function(){const saved='+safeState+';try{Object.keys(saved).forEach(function(k){if(k.indexOf("ichmet_save_")===0)localStorage.setItem(k,String(saved[k]));});}catch(e){console.warn("Save restore unavailable",e);}})();<\/script>';
+    const injected=baseTag+restoreScript;
+    if(/<head[^>]*>/i.test(gameHTML)){
+      gameHTML=gameHTML.replace(/<head[^>]*>/i,match=>match+injected);
+    }else{
+      gameHTML='<!DOCTYPE html><html><head>'+injected+'</head><body>'+gameHTML+'</body></html>';
+    }
+
+    // Convert the contents into a real HTML document.
+    const blob=new Blob([gameHTML],{type:"text/html"});
+    currentGameUrl=URL.createObjectURL(blob);
+
+    frame.onload=()=>{
+      loading.classList.add("hidden");
+      frame.classList.remove("hidden");
+      if(currentUser && currentSavePath){
+        if(saveInterval)clearInterval(saveInterval);
+        saveInterval=setInterval(saveGameProgress,5000);
+      }
+    };
+
+    frame.src=currentGameUrl;
+
+    player.scrollIntoView({behavior:"smooth"});
+
+  }catch(error){
+    loading.textContent="Could not load game: "+error.message;
+    message("Game loading failed: "+error.message,true);
+  }
+}
+
+/* PLAYER CLOUD SAVES
+   Games should store their progress in localStorage keys beginning with
+   "ichmet_save_". The website syncs those keys to the signed-in player's
+   private Supabase Storage folder. */
+async function saveGameProgress(){
+  if(saveBusy || !currentUser || !currentSavePath)return;
+  const frame=document.getElementById("gameFrame");
+  try{
+    const storage=frame.contentWindow.localStorage;
+    const snapshot={};
+    for(let i=0;i<storage.length;i++){
+      const key=storage.key(i);
+      if(key && key.startsWith("ichmet_save_"))snapshot[key]=storage.getItem(key);
+    }
+    if(!Object.keys(snapshot).length)return;
+    saveBusy=true;
+    const blob=new Blob([JSON.stringify(snapshot)],{type:"application/json"});
+    const {error}=await db.storage.from(SAVE_BUCKET).upload(currentSavePath,blob,{
+      contentType:"application/json",upsert:true
+    });
+    if(error)console.warn("Cloud save failed:",error.message);
+  }catch(error){
+    // Some games/browser contexts may not expose same-origin storage.
+    console.warn("Could not read game save data:",error.message);
+  }finally{saveBusy=false;}
+}
+
+/* FULLSCREEN */
+
+async function fullscreenGame(){
+  const frame=document.getElementById("gameFrame");
+
+  try{
+    if(frame.requestFullscreen){
+      await frame.requestFullscreen();
+    }else if(frame.webkitRequestFullscreen){
+      frame.webkitRequestFullscreen();
+    }else if(currentGameUrl){
+      // Fallback for browsers that do not support iframe fullscreen.
+      window.open(currentGameUrl,"_blank");
+    }else{
+      message("Fullscreen is not supported by this browser.",true);
+    }
+  }catch(error){
+    if(currentGameUrl){
+      window.open(currentGameUrl,"_blank");
+    }else{
+      message("Could not open fullscreen: "+error.message,true);
+    }
+  }
+}
+
+function closeGame(){
+  saveGameProgress();
+  if(saveInterval){clearInterval(saveInterval);saveInterval=null;}
+  currentSavePath=null;
+  const frame=document.getElementById("gameFrame");
+
+  frame.src="about:blank";
+  frame.classList.add("hidden");
+
+  document.getElementById("gamePlayer").classList.add("hidden");
+  document.getElementById("gameLoading").classList.add("hidden");
+
+  if(currentGameUrl){
+    URL.revokeObjectURL(currentGameUrl);
+    currentGameUrl=null;
+  }
+}
+
+/* UPLOAD GAMES */
+
+async function uploadGame(){
+  if(!requireOwnerCode("upload a game"))return;
+
+  const title=document.getElementById("gameTitle").value.trim();
+  const file=document.getElementById("gameFile").files[0];
+  const button=document.getElementById("uploadButton");
+  const status=document.getElementById("uploadStatus");
+
+  if(!title||!file){
+    message("Enter a title and choose a game file.",true);
+    return;
+  }
+
+  // Accept both normal HTML and TXT files, including names such as game.html.txt.
+  if(!/\.(html|txt)$/i.test(file.name)){
+    message("Please choose an .html or .txt file.",true);
+    return;
+  }
+
+  button.disabled=true;
+  status.classList.remove("hidden");
+  status.textContent="Uploading game...";
+
+  const safeName=file.name.toLowerCase().replace(/[^a-z0-9._-]/g,"-");
+  const path=crypto.randomUUID()+"-"+safeName;
+
+  try{
+    // TXT files are uploaded with HTML content type so they can be played as HTML.
+    const htmlFile=new File([file],file.name,{type:"text/html"});
+
+    const {error:uploadError}=await db.storage
+      .from(GAME_BUCKET)
+      .upload(path,htmlFile,{
+        contentType:"text/html",
+        upsert:false
+      });
+
+    if(uploadError)throw uploadError;
+
+    const {error:rowError}=await db.from("games").insert({
+      title,
+      file_path:path,
+      published:true
+    });
+
+    if(rowError){
+      await db.storage.from(GAME_BUCKET).remove([path]);
+      throw rowError;
+    }
+
+    document.getElementById("gameTitle").value="";
+    document.getElementById("gameFile").value="";
+
+    status.textContent="Game uploaded successfully!";
+
+    await loadAdminGames();
+    await loadGames();
+    await loadDashboard();
+
+  }catch(error){
+    status.textContent="Upload failed: "+error.message;
+    message("Upload failed: "+error.message,true);
+  }finally{
+    button.disabled=false;
+  }
+}
+
+/* ADMIN GAMES */
+
+async function loadAdminGames(){
+  const {data,error}=await db.from("games")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  const list=document.getElementById("adminGamesList");
+  list.replaceChildren();
+
+  if(error){
+    list.textContent=error.message;
+    return;
+  }
+
+  data.forEach(g=>{
+    const row=document.createElement("div");
+    row.className="item";
+
+    const name=document.createElement("strong");
+    name.textContent=g.title+" ";
+
+    const state=document.createElement("small");
+    state.textContent=g.published?"Published":"Hidden";
+
+    const toggle=document.createElement("button");
+    toggle.className="secondary";
+    toggle.textContent=g.published?"Hide":"Publish";
+
+    toggle.onclick=async()=>{
+      if(!requireOwnerCode(g.published?"hide this game":"publish this game"))return;
+      const {error}=await db.from("games")
+        .update({published:!g.published})
+        .eq("id",g.id);
+
+      if(error)message(error.message,true);
+      else{
+        await loadAdminGames();
+        await loadGames();
+      }
+    };
+
+    const replace=document.createElement("button");
+    replace.className="secondary";
+    replace.textContent="Replace file";
+    replace.onclick=()=>replaceGameFile(g);
+
+    const del=document.createElement("button");
+    del.className="danger";
+    del.textContent="Delete";
+
+    del.onclick=async()=>{
+      if(!confirm("Delete "+g.title+"?"))return;
+      if(!requireOwnerCode("delete this game"))return;
+
+      const {error}=await db.from("games").delete().eq("id",g.id);
+
+      if(error){
+        message(error.message,true);
+        return;
+      }
+
+      const {error:storageError}=await db.storage
+        .from(GAME_BUCKET)
+        .remove([g.file_path]);
+
+      if(storageError){
+        message("Game record deleted, but its file could not be deleted: "+storageError.message,true);
+      }
+
+      await loadAdminGames();
+      await loadGames();
+      await loadDashboard();
+    };
+
+    row.append(name,state,toggle,replace,del);
+    list.append(row);
+  });
+}
+
+async function replaceGameFile(game){
+  if(!requireOwnerCode("replace the file for "+game.title))return;
+
+  const picker=document.createElement("input");
+  picker.type="file";
+  picker.accept=".html,.txt,text/html,text/plain";
+  picker.onchange=async()=>{
+    const file=picker.files&&picker.files[0];
+    if(!file)return;
+    if(!/\.(html|txt)$/i.test(file.name)){
+      message("Please choose an .html or .txt file.",true);
+      return;
+    }
+
+    const safeName=file.name.toLowerCase().replace(/[^a-z0-9._-]/g,"-");
+    const newPath=crypto.randomUUID()+"-"+safeName;
+    const htmlFile=new File([file],file.name,{type:"text/html"});
+
+    message("Uploading replacement for "+game.title+"...");
+    const {error:uploadError}=await db.storage.from(GAME_BUCKET).upload(newPath,htmlFile,{
+      contentType:"text/html",upsert:false
+    });
+    if(uploadError){message("Replacement upload failed: "+uploadError.message,true);return;}
+
+    const {error:updateError}=await db.from("games").update({file_path:newPath}).eq("id",game.id);
+    if(updateError){
+      await db.storage.from(GAME_BUCKET).remove([newPath]);
+      message("Could not update the game record: "+updateError.message,true);
+      return;
+    }
+
+    const {error:removeError}=await db.storage.from(GAME_BUCKET).remove([game.file_path]);
+    await loadAdminGames();
+    await loadGames();
+    if(removeError)message("Game replaced, but the old file could not be removed: "+removeError.message,true);
+    else message(game.title+" was replaced successfully.");
+  };
+  picker.click();
+}
+
+/* PLAYERS */
+
+async function loadPlayers(){
+  const list=document.getElementById("playersList");
+  list.textContent="Loading...";
+
+  const {data,error}=await db.from("player_activity")
+    .select("user_id,game_id,status,last_seen,games(title)")
+    .order("last_seen",{ascending:false})
+    .limit(100);
+
+  if(error){
+    list.textContent="Could not load activity: "+error.message;
+    return;
+  }
+
+  list.replaceChildren();
+
+  if(!data.length){
+    list.textContent="No player activity yet.";
+    return;
+  }
+
+  data.forEach(p=>{
+    const row=document.createElement("div");
+    row.className="item";
+
+    const title=document.createElement("strong");
+    title.textContent=p.user_id;
+
+    const details=document.createElement("p");
+    details.textContent="Status: "+p.status+
+      " · Game: "+(p.games?.title||"Not playing")+
+      " · Last seen: "+new Date(p.last_seen).toLocaleString();
+
+    const choose=document.createElement("button");
+    choose.textContent="Select for effect";
+    choose.onclick=()=>{
+      document.getElementById("trollUserId").value=p.user_id;
+    };
+
+    row.append(title,details,choose);
+    list.append(row);
+  });
+}
+
+async function sendTroll(){
+  if(!requireOwnerCode("send a game effect"))return;
+
+  const user_id=document.getElementById("trollUserId").value.trim();
+  const command=document.getElementById("trollCommand").value;
+
+  if(!user_id){
+    message("Choose a player first.",true);
+    return;
+  }
+
+  const {error}=await db.from("troll_commands").insert({
+    user_id,
+    command,
+    payload:{}
+  });
+
+  if(error){
+    message("Could not queue effect: "+error.message,true);
+    return;
+  }
+
+  message("Effect queued.");
+}
+
+/* DASHBOARD */
+
+async function loadDashboard(){
+  const [profiles,games,activity]=await Promise.all([
+    db.from("profiles").select("id",{count:"exact",head:true}),
+    db.from("games").select("id",{count:"exact",head:true}),
+    db.from("player_activity").select("user_id",{count:"exact",head:true})
+  ]);
+
+  document.getElementById("memberCount").textContent=profiles.error?"—":profiles.count;
+  document.getElementById("gameCount").textContent=games.error?"—":games.count;
+  document.getElementById("activityCount").textContent=activity.error?"—":activity.count;
+
+  await loadAdminGames();
+  await loadAnnouncements(true);
+}
+
+function subscribeRealtime(){
+  if(activityChannel)db.removeChannel(activityChannel);
+  if(commandChannel)db.removeChannel(commandChannel);
+
+  activityChannel=db.channel("owner-activity")
+    .on("postgres_changes",{
+      event:"*",
+      schema:"public",
+      table:"player_activity"
+    },()=>{
+      loadPlayers();
+      loadDashboard();
+    }).subscribe();
+
+  commandChannel=db.channel("owner-commands")
+    .on("postgres_changes",{
+      event:"*",
+      schema:"public",
+      table:"troll_commands"
+    },()=>{}).subscribe();
+}
+
+/* SETTINGS */
+
+function renderSettings(){
+  document.getElementById("publicTitle").textContent=localSettings.name;
+  document.getElementById("brand").textContent=localSettings.name;
+  document.getElementById("publicDescription").textContent=localSettings.description;
+  document.getElementById("settingName").value=localSettings.name;
+  document.getElementById("settingDescription").value=localSettings.description;
+}
+
+function saveSettings(){
+  if(!requireOwnerCode("save website settings"))return;
+  const name=document.getElementById("settingName").value.trim();
+  const description=document.getElementById("settingDescription").value.trim();
+
+  if(!name){
+    message("Enter a website name.",true);
+    return;
+  }
+
+  localSettings={name,description};
+  localStorage.setItem("ichmet_settings",JSON.stringify(localSettings));
+
+  renderSettings();
+
+  document.getElementById("settingsMessage").textContent=
+    "Saved in this browser. Shared settings will be added next.";
+}
+
+/* START WEBSITE */
+
+async function start(){
+  renderSettings();
+
+  await loadAnnouncements();
+  await loadGames();
+
+  const {data:{session}}=await db.auth.getSession();
+
+  if(session){
+    currentUser=session.user;
+    const {data:isOwnerResult}=await db.rpc("is_owner");
+    isOwner=isOwnerResult===true;
+    setOwnerNavigation(isOwner);
+    renderAccount();
+    if(isOwner){
+      showPage("admin");
+      await loadDashboard();
+      subscribeRealtime();
+    }
+  }else{
+    renderAccount();
+  }
+
+}
+
+start();
+</script>
+</body>
+</html>
