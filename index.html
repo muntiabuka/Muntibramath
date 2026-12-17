@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green Arcade - Play & Host HTML Games</title>
+  <title>green games</title>
   <style>
     :root {
-      --bg-dark: #07110a;
-      --bg-card: #0d1f13;
-      --bg-input: #060e08;
-      --border-color: #1b4328;
+      --bg-dark: #061009;
+      --bg-card: #0c1f12;
+      --bg-input: #050c07;
+      --border-color: #184226;
       --green-primary: #10b981;
       --green-hover: #059669;
       --green-glow: rgba(16, 185, 129, 0.25);
@@ -33,7 +33,6 @@
       flex-direction: column;
     }
 
-    /* Navigation */
     header {
       background-color: var(--bg-card);
       border-bottom: 1px solid var(--border-color);
@@ -81,7 +80,6 @@
       color: var(--green-primary);
     }
 
-    /* Main Container */
     main {
       max-width: 1100px;
       width: 100%;
@@ -92,19 +90,12 @@
 
     .section {
       display: none;
-      animation: fadeIn 0.25s ease;
     }
 
     .section.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Typography */
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -134,7 +125,6 @@
       margin-bottom: 1rem;
     }
 
-    /* Buttons */
     .btn {
       background-color: var(--green-primary);
       color: #022c22;
@@ -173,7 +163,6 @@
       background-color: #dc2626;
     }
 
-    /* Inputs & Forms */
     .form-group {
       margin-bottom: 1rem;
     }
@@ -187,7 +176,6 @@
 
     input[type="text"],
     input[type="password"],
-    input[type="email"],
     input[type="file"],
     textarea {
       width: 100%;
@@ -205,7 +193,6 @@
       box-shadow: 0 0 8px var(--green-glow);
     }
 
-    /* Game Grid */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -241,7 +228,6 @@
       margin-bottom: 1rem;
     }
 
-    /* Game Player Viewport */
     #player-wrapper {
       display: none;
       margin-bottom: 2rem;
@@ -274,7 +260,6 @@
       display: block;
     }
 
-    /* Stats Row */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -296,7 +281,6 @@
       color: var(--green-primary);
     }
 
-    /* List Items */
     .list-item {
       display: flex;
       justify-content: space-between;
@@ -331,12 +315,11 @@
   </header>
 
   <main>
-    <!-- HOME SECTION -->
     <section id="home" class="section active">
       <div class="card">
         <h1 id="welcome-title">green games</h1>
-        <p>Welcome to your personal HTML5 game portal! Play built-in games or upload your own custom <code>.html</code> game files in the Owner Dashboard.</p>
-        <button class="btn" onclick="showSection('games')">▶ Play Games</button>
+        <p>Welcome to the official website! Play built-in games or upload your own custom HTML games in the Owner Dashboard.</p>
+        <button class="btn" onclick="showSection('games')">Play Games</button>
       </div>
 
       <div class="card">
@@ -347,46 +330,57 @@
       </div>
     </section>
 
-    <!-- GAMES SECTION -->
     <section id="games" class="section">
-      <!-- Active Game Player -->
       <div id="player-wrapper">
         <div class="player-toolbar">
           <strong id="active-game-title" style="color: var(--green-primary);">Playing Game</strong>
           <div style="display: flex; gap: 0.5rem;">
             <button class="btn btn-outline" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-            <button class="btn btn-danger" onclick="closeGame()">✕ Close Game</button>
+            <button class="btn btn-danger" onclick="closeGame()">Close game</button>
           </div>
         </div>
         <div id="game-frame-container">
-          <iframe id="game-iframe" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
+          <iframe id="game-iframe"></iframe>
         </div>
       </div>
 
       <div class="card">
-        <h2>Game Library</h2>
-        <p>Choose a game below to launch it. All uploaded games are saved permanently in this browser.</p>
-        <div class="games-grid" id="games-grid">
-          <!-- Games render here -->
-        </div>
+        <h2>Games</h2>
+        <p>Choose a game to play. Uploaded games save automatically to your browser.</p>
+        <div class="games-grid" id="games-grid"></div>
       </div>
     </section>
 
-    <!-- PLAYER ACCOUNT SECTION -->
     <section id="account" class="section">
       <div class="card">
-        <h2>Player Profile</h2>
-        <p>Set your local player display name. Game saves using local storage will persist automatically in your browser.</p>
+        <h2>Player Account</h2>
+        <p>Set your display name. Your saved games and settings stay in this browser.</p>
         <div class="form-group">
-          <label for="player-name-input">Display Name (max 15 characters)</label>
-          <input type="text" id="player-name-input" maxlength="15" placeholder="Player1" />
+          <label for="player-name-input">Display name (max 10 characters)</label>
+          <input type="text" id="player-name-input" maxlength="10" placeholder="Player1" />
         </div>
-        <button class="btn" onclick="savePlayerName()">Save Profile</button>
+        <button class="btn" onclick="savePlayerName()">Save name</button>
         <p id="profile-status" style="margin-top: 0.75rem; color: var(--green-primary);"></p>
       </div>
     </section>
 
-    <!-- OWNER DASHBOARD SECTION -->
     <section id="dashboard" class="section">
-      <!-- Login Gate -->
       <div id="owner-login-card" class="card">
+        <h2>Owner Login</h2>
+        <p>Enter the owner code to manage games and settings. (Default code: <strong>admin123</strong>)</p>
+        <div class="form-group">
+          <label for="owner-pass-input">Owner code</label>
+          <input type="password" id="owner-pass-input" placeholder="Enter admin123" />
+        </div>
+        <button class="btn" onclick="loginOwner()">Log in</button>
+      </div>
+
+      <div id="owner-panel" style="display: none;">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="border: none; margin: 0;">OWNER DASHBOARD</h2>
+            <button class="btn btn-outline" onclick="logoutOwner()">Logout</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
