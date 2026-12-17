@@ -1,1 +1,201 @@
-<h1>i love choc</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Arcade</title>
+  <style>
+    :root {
+      --bg-main: #06120c;
+      --bg-card: #0c1f16;
+      --bg-input: #081710;
+      --border: #193b2a;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-glow: rgba(16, 185, 129, 0.25);
+      --text-main: #ecfdf5;
+      --text-muted: #86efac;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+    body.inverted { filter: invert(1) hue-rotate(180deg); }
+    body.shake { animation: shake 0.4s ease-in-out; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+    }
+
+    header {
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .brand { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; cursor: pointer; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    nav button {
+      background: transparent; color: var(--text-main); border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: 0.2s;
+    }
+    nav button:hover, nav button.active { background: var(--primary); color: #022c22; border-color: var(--primary); font-weight: 600; }
+
+    main { flex: 1; max-width: 1000px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--primary); }
+    p.muted { color: var(--text-muted); opacity: 0.8; margin-bottom: 1rem; font-size: 0.95rem; }
+
+    .btn {
+      background: var(--primary); color: #022c22; border: none; padding: 0.65rem 1.25rem;
+      border-radius: 6px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-block;
+    }
+    .btn:hover { background: var(--primary-hover); box-shadow: 0 0 15px var(--primary-glow); }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #022c22; }
+    .btn-danger { background: var(--danger); color: white; }
+
+    input, select, textarea {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);
+      padding: 0.65rem; border-radius: 6px; margin-bottom: 0.85rem; font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-box { background: var(--bg-input); border: 1px solid var(--border); padding: 1.25rem; border-radius: 8px; text-align: center; }
+    .stat-box .num { font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-top: 0.25rem; }
+
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+    .tab-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 0.45rem 1rem; border-radius: 6px; cursor: pointer; }
+    .tab-btn.active { background: var(--primary); color: #022c22; font-weight: 700; }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    .game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .game-item { background: var(--bg-input); border: 1px solid var(--border); padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
+    .game-frame-wrap { position: relative; background: #000; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 1rem; }
+    iframe { width: 100%; height: 480px; border: none; display: block; }
+
+    .announcement-item { border-left: 3px solid var(--primary); padding: 0.75rem 1rem; background: var(--bg-input); margin-bottom: 0.75rem; border-radius: 0 6px 6px 0; }
+    footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); opacity: 0.7; font-size: 0.85rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="showView('home')">green games</div>
+  <nav>
+    <button onclick="showView('home')" id="nav-home" class="active">Home</button>
+    <button onclick="showView('games')" id="nav-games">Games</button>
+    <button onclick="showView('account')" id="nav-account">Player Account</button>
+    <button onclick="playerLogout()" id="nav-player-logout" class="hidden">Player Logout</button>
+    <button onclick="showView('admin')" id="nav-admin">Owner Dashboard</button>
+    <button onclick="ownerLogout()" id="nav-owner-logout" class="hidden">Logout</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME VIEW -->
+  <section id="view-home" class="view active">
+    <div class="card">
+      <h1 id="site-heading">green games</h1>
+      <p class="muted" id="site-tagline">Welcome to the green edition gaming portal!</p>
+      <button class="btn" onclick="showView('games')">Play Games</button>
+    </div>
+
+    <div class="card">
+      <h2>Latest Announcements</h2>
+      <div id="announcements-list"></div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT VIEW -->
+  <section id="view-account" class="view">
+    <div class="card" id="auth-forms">
+      <h1>Player Account</h1>
+      <p class="muted">Register with an email address or log in to sync your progress.</p>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchAuthTab('signup', this)">Sign up</button>
+        <button class="tab-btn" onclick="switchAuthTab('login', this)">Log in</button>
+      </div>
+
+      <form id="panel-signup" class="sub-panel active" onsubmit="handleSignup(event)">
+        <input type="text" id="signup-name" maxlength="10" placeholder="Display name (max 10 chars)" required />
+        <input type="email" id="signup-email" placeholder="Email address" required />
+        <input type="password" id="signup-pass" minlength="6" placeholder="Password (min 6 chars)" required />
+        <button type="submit" class="btn">Create account</button>
+      </form>
+
+      <form id="panel-login" class="sub-panel" onsubmit="handleLogin(event)">
+        <input type="email" id="login-email" placeholder="Email address" required />
+        <input type="password" id="login-pass" placeholder="Password" required />
+        <button type="submit" class="btn">Log in</button>
+      </form>
+    </div>
+
+    <div class="card hidden" id="signed-in-box">
+      <h2>You're signed in</h2>
+      <p class="muted">Active user ID: <strong id="current-uid">usr_101</strong></p>
+      <input type="text" id="update-name" maxlength="10" placeholder="Display name (max 10 chars)" />
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn" onclick="saveDisplayName()">Save name</button>
+        <button class="btn btn-outline" onclick="showView('games')">Go to Games</button>
+        <button class="btn btn-danger" onclick="playerLogout()">Log out</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Online Players</h2>
+      <p class="muted">Currently online: <strong id="online-count">1</strong></p>
+      <div id="online-players-list" class="muted">Guest (You)</div>
+    </div>
+  </section>
+
+  <!-- GAMES VIEW -->
+  <section id="view-games" class="view">
+    <div class="card">
+      <h1>Games</h1>
+      <p class="muted">Select a title below to launch it in the player.</p>
+      <div class="game-list" id="games-grid"></div>
+    </div>
+
+    <div class="card hidden" id="game-player-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <h2 id="active-game-title" style="margin:0;">Game</h2>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-outline" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+          <button class="btn btn-danger" onclick="closeGame()">Close game</button>
+        </div>
+      </div>
+      <div class="game-frame-wrap" id="frame-container">
+        <iframe id="game-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+      </div>
+      <p class="muted" style="margin-top:0.75rem; margin-bottom:0;">Cloud saves automatically link to your active account.</p>
+    </div>
+  </section>
+
+  <!-- OWNER DASHBOARD VIEW -->
+  <section id="view-admin" class="view">
+    <div class="card" id="owner-login-box">
+      <h2>Owner Login</h2>
+      <p class="muted">Enter the owner passcode to unlock dashboard tools (default: <code>admin123</code>).</p>
+      <input type="password" id="owner-pass-input" placeholder="Owner passcode" />
+      <button class="btn" onclick="ownerLogin()">Unlock Dashboard</button>
+    </div>
+
+    <div id="owner-panel" class="hidden">
+      <div class="card">
+        <h1>OWNER DASHBOARD</h1>
+        <p class="muted">Manage games, announcements, and player activity.</p>
+        <div class="grid-3">
+          <div class="stat-box"><div>Registered members</div><div class="num" id="stat-members">1</div></div>
+          <div class="stat-box"><div>Published games</div><div class="num" id="stat-games">2</div></div>
+
