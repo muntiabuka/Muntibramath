@@ -3,199 +3,390 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green Arcade</title>
+  <title>Green Arcade - Play & Host HTML Games</title>
   <style>
     :root {
-      --bg-main: #06120c;
-      --bg-card: #0c1f16;
-      --bg-input: #081710;
-      --border: #193b2a;
-      --primary: #10b981;
-      --primary-hover: #059669;
-      --primary-glow: rgba(16, 185, 129, 0.25);
+      --bg-dark: #07110a;
+      --bg-card: #0d1f13;
+      --bg-input: #060e08;
+      --border-color: #1b4328;
+      --green-primary: #10b981;
+      --green-hover: #059669;
+      --green-glow: rgba(16, 185, 129, 0.25);
       --text-main: #ecfdf5;
       --text-muted: #86efac;
       --danger: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
-    body.inverted { filter: invert(1) hue-rotate(180deg); }
-    body.shake { animation: shake 0.4s ease-in-out; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      50% { transform: translateX(8px); }
-      75% { transform: translateX(-4px); }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
 
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation */
     header {
-      background: var(--bg-card); border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .brand { font-size: 1.4rem; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; cursor: pointer; }
-    nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green-primary);
+      text-transform: lowercase;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 12px var(--green-glow);
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
     nav button {
-      background: transparent; color: var(--text-main); border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; font-size: 0.9rem; transition: 0.2s;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
     }
-    nav button:hover, nav button.active { background: var(--primary); color: #022c22; border-color: var(--primary); font-weight: 600; }
 
-    main { flex: 1; max-width: 1000px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; }
-    .view { display: none; }
-    .view.active { display: block; }
+    nav button:hover, nav button.active {
+      background-color: rgba(16, 185, 129, 0.15);
+      border-color: var(--green-primary);
+      color: var(--green-primary);
+    }
 
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
     .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
-    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    h2 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--primary); }
-    p.muted { color: var(--text-muted); opacity: 0.8; margin-bottom: 1rem; font-size: 0.95rem; }
 
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--green-primary);
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+    }
+
+    p {
+      color: #a7f3d0;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    /* Buttons */
     .btn {
-      background: var(--primary); color: #022c22; border: none; padding: 0.65rem 1.25rem;
-      border-radius: 6px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-block;
+      background-color: var(--green-primary);
+      color: #022c22;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
-    .btn:hover { background: var(--primary-hover); box-shadow: 0 0 15px var(--primary-glow); }
-    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
-    .btn-outline:hover { background: var(--primary); color: #022c22; }
-    .btn-danger { background: var(--danger); color: white; }
 
-    input, select, textarea {
-      width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);
-      padding: 0.65rem; border-radius: 6px; margin-bottom: 0.85rem; font-size: 0.95rem;
+    .btn:hover {
+      background-color: var(--green-hover);
+      box-shadow: 0 0 15px var(--green-glow);
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-    .stat-box { background: var(--bg-input); border: 1px solid var(--border); padding: 1.25rem; border-radius: 8px; text-align: center; }
-    .stat-box .num { font-size: 1.8rem; font-weight: 800; color: var(--primary); margin-top: 0.25rem; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--green-primary);
+      color: var(--green-primary);
+    }
 
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
-    .tab-btn { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 0.45rem 1rem; border-radius: 6px; cursor: pointer; }
-    .tab-btn.active { background: var(--primary); color: #022c22; font-weight: 700; }
-    .sub-panel { display: none; }
-    .sub-panel.active { display: block; }
+    .btn-outline:hover {
+      background: rgba(16, 185, 129, 0.15);
+    }
 
-    .game-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-    .game-item { background: var(--bg-input); border: 1px solid var(--border); padding: 1rem; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem; }
-    .game-frame-wrap { position: relative; background: #000; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 1rem; }
-    iframe { width: 100%; height: 480px; border: none; display: block; }
+    .btn-danger {
+      background-color: var(--danger);
+      color: white;
+    }
 
-    .announcement-item { border-left: 3px solid var(--primary); padding: 0.75rem 1rem; background: var(--bg-input); margin-bottom: 0.75rem; border-radius: 0 6px 6px 0; }
-    footer { text-align: center; padding: 1.5rem; border-top: 1px solid var(--border); color: var(--text-muted); opacity: 0.7; font-size: 0.85rem; }
-    .hidden { display: none !important; }
+    .btn-danger:hover {
+      background-color: #dc2626;
+    }
+
+    /* Inputs & Forms */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      padding: 0.7rem;
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--green-primary);
+      box-shadow: 0 0 8px var(--green-glow);
+    }
+
+    /* Game Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .game-tile {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .game-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--green-primary);
+    }
+
+    .game-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .game-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Game Player Viewport */
+    #player-wrapper {
+      display: none;
+      margin-bottom: 2rem;
+    }
+
+    .player-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--bg-input);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+    }
+
+    #game-frame-container {
+      width: 100%;
+      height: 600px;
+      background: #000;
+      border: 1px solid var(--border-color);
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    #game-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--green-primary);
+    }
+
+    /* List Items */
+    .list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: auto;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="brand" onclick="showView('home')">green games</div>
-  <nav>
-    <button onclick="showView('home')" id="nav-home" class="active">Home</button>
-    <button onclick="showView('games')" id="nav-games">Games</button>
-    <button onclick="showView('account')" id="nav-account">Player Account</button>
-    <button onclick="playerLogout()" id="nav-player-logout" class="hidden">Player Logout</button>
-    <button onclick="showView('admin')" id="nav-admin">Owner Dashboard</button>
-    <button onclick="ownerLogout()" id="nav-owner-logout" class="hidden">Logout</button>
-  </nav>
-</header>
+  <header>
+    <div class="logo" onclick="showSection('home')" id="site-brand">green games</div>
+    <nav>
+      <button onclick="showSection('home')" class="nav-btn active" data-target="home">Home</button>
+      <button onclick="showSection('games')" class="nav-btn" data-target="games">Games</button>
+      <button onclick="showSection('account')" class="nav-btn" data-target="account">Player Account</button>
+      <button onclick="showSection('dashboard')" class="nav-btn" data-target="dashboard">Owner Dashboard</button>
+    </nav>
+  </header>
 
-<main>
-  <!-- HOME VIEW -->
-  <section id="view-home" class="view active">
-    <div class="card">
-      <h1 id="site-heading">green games</h1>
-      <p class="muted" id="site-tagline">Welcome to the green edition gaming portal!</p>
-      <button class="btn" onclick="showView('games')">Play Games</button>
-    </div>
-
-    <div class="card">
-      <h2>Latest Announcements</h2>
-      <div id="announcements-list"></div>
-    </div>
-  </section>
-
-  <!-- ACCOUNT VIEW -->
-  <section id="view-account" class="view">
-    <div class="card" id="auth-forms">
-      <h1>Player Account</h1>
-      <p class="muted">Register with an email address or log in to sync your progress.</p>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="switchAuthTab('signup', this)">Sign up</button>
-        <button class="tab-btn" onclick="switchAuthTab('login', this)">Log in</button>
+  <main>
+    <!-- HOME SECTION -->
+    <section id="home" class="section active">
+      <div class="card">
+        <h1 id="welcome-title">green games</h1>
+        <p>Welcome to your personal HTML5 game portal! Play built-in games or upload your own custom <code>.html</code> game files in the Owner Dashboard.</p>
+        <button class="btn" onclick="showSection('games')">▶ Play Games</button>
       </div>
 
-      <form id="panel-signup" class="sub-panel active" onsubmit="handleSignup(event)">
-        <input type="text" id="signup-name" maxlength="10" placeholder="Display name (max 10 chars)" required />
-        <input type="email" id="signup-email" placeholder="Email address" required />
-        <input type="password" id="signup-pass" minlength="6" placeholder="Password (min 6 chars)" required />
-        <button type="submit" class="btn">Create account</button>
-      </form>
-
-      <form id="panel-login" class="sub-panel" onsubmit="handleLogin(event)">
-        <input type="email" id="login-email" placeholder="Email address" required />
-        <input type="password" id="login-pass" placeholder="Password" required />
-        <button type="submit" class="btn">Log in</button>
-      </form>
-    </div>
-
-    <div class="card hidden" id="signed-in-box">
-      <h2>You're signed in</h2>
-      <p class="muted">Active user ID: <strong id="current-uid">usr_101</strong></p>
-      <input type="text" id="update-name" maxlength="10" placeholder="Display name (max 10 chars)" />
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-        <button class="btn" onclick="saveDisplayName()">Save name</button>
-        <button class="btn btn-outline" onclick="showView('games')">Go to Games</button>
-        <button class="btn btn-danger" onclick="playerLogout()">Log out</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Online Players</h2>
-      <p class="muted">Currently online: <strong id="online-count">1</strong></p>
-      <div id="online-players-list" class="muted">Guest (You)</div>
-    </div>
-  </section>
-
-  <!-- GAMES VIEW -->
-  <section id="view-games" class="view">
-    <div class="card">
-      <h1>Games</h1>
-      <p class="muted">Select a title below to launch it in the player.</p>
-      <div class="game-list" id="games-grid"></div>
-    </div>
-
-    <div class="card hidden" id="game-player-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <h2 id="active-game-title" style="margin:0;">Game</h2>
-        <div style="display:flex; gap:0.5rem;">
-          <button class="btn btn-outline" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-          <button class="btn btn-danger" onclick="closeGame()">Close game</button>
+      <div class="card">
+        <h2>Latest Announcements</h2>
+        <div id="announcements-list">
+          <p>No announcements yet.</p>
         </div>
       </div>
-      <div class="game-frame-wrap" id="frame-container">
-        <iframe id="game-iframe" sandbox="allow-scripts allow-same-origin"></iframe>
+    </section>
+
+    <!-- GAMES SECTION -->
+    <section id="games" class="section">
+      <!-- Active Game Player -->
+      <div id="player-wrapper">
+        <div class="player-toolbar">
+          <strong id="active-game-title" style="color: var(--green-primary);">Playing Game</strong>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-outline" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+            <button class="btn btn-danger" onclick="closeGame()">✕ Close Game</button>
+          </div>
+        </div>
+        <div id="game-frame-container">
+          <iframe id="game-iframe" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
+        </div>
       </div>
-      <p class="muted" style="margin-top:0.75rem; margin-bottom:0;">Cloud saves automatically link to your active account.</p>
-    </div>
-  </section>
 
-  <!-- OWNER DASHBOARD VIEW -->
-  <section id="view-admin" class="view">
-    <div class="card" id="owner-login-box">
-      <h2>Owner Login</h2>
-      <p class="muted">Enter the owner passcode to unlock dashboard tools (default: <code>admin123</code>).</p>
-      <input type="password" id="owner-pass-input" placeholder="Owner passcode" />
-      <button class="btn" onclick="ownerLogin()">Unlock Dashboard</button>
-    </div>
-
-    <div id="owner-panel" class="hidden">
       <div class="card">
-        <h1>OWNER DASHBOARD</h1>
-        <p class="muted">Manage games, announcements, and player activity.</p>
-        <div class="grid-3">
-          <div class="stat-box"><div>Registered members</div><div class="num" id="stat-members">1</div></div>
-          <div class="stat-box"><div>Published games</div><div class="num" id="stat-games">2</div></div>
+        <h2>Game Library</h2>
+        <p>Choose a game below to launch it. All uploaded games are saved permanently in this browser.</p>
+        <div class="games-grid" id="games-grid">
+          <!-- Games render here -->
+        </div>
+      </div>
+    </section>
 
+    <!-- PLAYER ACCOUNT SECTION -->
+    <section id="account" class="section">
+      <div class="card">
+        <h2>Player Profile</h2>
+        <p>Set your local player display name. Game saves using local storage will persist automatically in your browser.</p>
+        <div class="form-group">
+          <label for="player-name-input">Display Name (max 15 characters)</label>
+          <input type="text" id="player-name-input" maxlength="15" placeholder="Player1" />
+        </div>
+        <button class="btn" onclick="savePlayerName()">Save Profile</button>
+        <p id="profile-status" style="margin-top: 0.75rem; color: var(--green-primary);"></p>
+      </div>
+    </section>
+
+    <!-- OWNER DASHBOARD SECTION -->
+    <section id="dashboard" class="section">
+      <!-- Login Gate -->
+      <div id="owner-login-card" class="card">
