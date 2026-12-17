@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green games</title>
+  <title>green games</title>
   <style>
     :root {
       --bg-dark: #061009;
@@ -22,7 +22,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
     body {
@@ -42,18 +42,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
     }
 
     .logo {
       font-size: 1.5rem;
       font-weight: 800;
       color: var(--green-primary);
-      text-transform: lowercase;
-      letter-spacing: 0.5px;
-      text-shadow: 0 0 12px var(--green-glow);
       cursor: pointer;
     }
 
@@ -71,7 +65,6 @@
       border-radius: 6px;
       cursor: pointer;
       font-weight: 600;
-      transition: all 0.2s;
     }
 
     nav button:hover, nav button.active {
@@ -102,7 +95,6 @@
       border-radius: 12px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
     }
 
     h1 {
@@ -114,7 +106,6 @@
     h2 {
       font-size: 1.35rem;
       margin-bottom: 1rem;
-      color: var(--text-main);
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 0.5rem;
     }
@@ -133,15 +124,10 @@
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
     .btn:hover {
       background-color: var(--green-hover);
-      box-shadow: 0 0 15px var(--green-glow);
     }
 
     .btn-outline {
@@ -150,17 +136,9 @@
       color: var(--green-primary);
     }
 
-    .btn-outline:hover {
-      background: rgba(16, 185, 129, 0.15);
-    }
-
     .btn-danger {
       background-color: var(--danger);
       color: white;
-    }
-
-    .btn-danger:hover {
-      background-color: #dc2626;
     }
 
     .form-group {
@@ -174,10 +152,7 @@
       color: var(--text-muted);
     }
 
-    input[type="text"],
-    input[type="password"],
-    input[type="file"],
-    textarea {
+    input, textarea {
       width: 100%;
       padding: 0.7rem;
       background-color: var(--bg-input);
@@ -185,12 +160,6 @@
       border-radius: 8px;
       color: var(--text-main);
       font-size: 0.95rem;
-    }
-
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--green-primary);
-      box-shadow: 0 0 8px var(--green-glow);
     }
 
     .games-grid {
@@ -207,19 +176,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .game-tile:hover {
-      transform: translateY(-3px);
-      border-color: var(--green-primary);
     }
 
     .game-title {
       font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 0.4rem;
-      color: var(--text-main);
     }
 
     .game-meta {
@@ -250,35 +212,12 @@
       background: #000;
       border: 1px solid var(--border-color);
       border-radius: 0 0 10px 10px;
-      overflow: hidden;
     }
 
     #game-iframe {
       width: 100%;
       height: 100%;
       border: none;
-      display: block;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      padding: 1rem;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--green-primary);
     }
 
     .list-item {
@@ -298,45 +237,41 @@
       color: var(--text-muted);
       font-size: 0.85rem;
       border-top: 1px solid var(--border-color);
-      margin-top: auto;
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="logo" onclick="showSection('home')" id="site-brand">green games</div>
+    <div class="logo" id="site-brand">green games</div>
     <nav>
-      <button onclick="showSection('home')" class="nav-btn active" data-target="home">Home</button>
-      <button onclick="showSection('games')" class="nav-btn" data-target="games">Games</button>
-      <button onclick="showSection('account')" class="nav-btn" data-target="account">Player Account</button>
-      <button onclick="showSection('dashboard')" class="nav-btn" data-target="dashboard">Owner Dashboard</button>
+      <button id="nav-home" class="active">Home</button>
+      <button id="nav-games">Games</button>
+      <button id="nav-account">Player Account</button>
+      <button id="nav-dashboard">Owner Dashboard</button>
     </nav>
   </header>
 
   <main>
-    <section id="home" class="section active">
+    <section id="sec-home" class="section active">
       <div class="card">
         <h1 id="welcome-title">green games</h1>
-        <p>Welcome to the official website! Play built-in games or upload your own custom HTML games in the Owner Dashboard.</p>
-        <button class="btn" onclick="showSection('games')">Play Games</button>
+        <p>Welcome to the official website! Play built-in games or upload your own HTML games in the Owner Dashboard.</p>
+        <button class="btn" id="hero-play-btn">Play Games</button>
       </div>
-
       <div class="card">
         <h2>Latest Announcements</h2>
-        <div id="announcements-list">
-          <p>No announcements yet.</p>
-        </div>
+        <div id="announcements-list">No announcements yet.</div>
       </div>
     </section>
 
-    <section id="games" class="section">
+    <section id="sec-games" class="section">
       <div id="player-wrapper">
         <div class="player-toolbar">
           <strong id="active-game-title" style="color: var(--green-primary);">Playing Game</strong>
           <div style="display: flex; gap: 0.5rem;">
-            <button class="btn btn-outline" onclick="toggleFullscreen()">⛶ Fullscreen</button>
-            <button class="btn btn-danger" onclick="closeGame()">Close game</button>
+            <button class="btn btn-outline" id="btn-fullscreen">Fullscreen</button>
+            <button class="btn btn-danger" id="btn-close-game">Close game</button>
           </div>
         </div>
         <div id="game-frame-container">
@@ -351,36 +286,81 @@
       </div>
     </section>
 
-    <section id="account" class="section">
+    <section id="sec-account" class="section">
       <div class="card">
         <h2>Player Account</h2>
-        <p>Set your display name. Your saved games and settings stay in this browser.</p>
         <div class="form-group">
           <label for="player-name-input">Display name (max 10 characters)</label>
           <input type="text" id="player-name-input" maxlength="10" placeholder="Player1" />
         </div>
-        <button class="btn" onclick="savePlayerName()">Save name</button>
+        <button class="btn" id="btn-save-name">Save name</button>
         <p id="profile-status" style="margin-top: 0.75rem; color: var(--green-primary);"></p>
       </div>
     </section>
 
-    <section id="dashboard" class="section">
+    <section id="sec-dashboard" class="section">
       <div id="owner-login-card" class="card">
         <h2>Owner Login</h2>
-        <p>Enter the owner code to manage games and settings. (Default code: <strong>admin123</strong>)</p>
+        <p>Default owner code: <strong>admin123</strong></p>
         <div class="form-group">
           <label for="owner-pass-input">Owner code</label>
           <input type="password" id="owner-pass-input" placeholder="Enter admin123" />
         </div>
-        <button class="btn" onclick="loginOwner()">Log in</button>
+        <button class="btn" id="btn-owner-login">Log in</button>
       </div>
 
       <div id="owner-panel" style="display: none;">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
             <h2 style="border: none; margin: 0;">OWNER DASHBOARD</h2>
-            <button class="btn btn-outline" onclick="logoutOwner()">Logout</button>
+            <button class="btn btn-outline" id="btn-owner-logout">Logout</button>
           </div>
 
-          <div class="stats-grid">
-            <div class="stat-box">
+          <h2>Upload a game</h2>
+          <div class="form-group">
+            <label for="new-game-title">Game title</label>
+            <input type="text" id="new-game-title" placeholder="My Custom Game" />
+          </div>
+          <div class="form-group">
+            <label for="new-game-file">Game file (.html or .txt)</label>
+            <input type="file" id="new-game-file" accept=".html,.htm,.txt" />
+          </div>
+          <button class="btn" id="btn-upload-game">Upload game</button>
+        </div>
+
+        <div class="card">
+          <h2>Published games</h2>
+          <div id="owner-games-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>Publish announcement</h2>
+          <div class="form-group">
+            <textarea id="announcement-text" rows="3" placeholder="Write an update..."></textarea>
+          </div>
+          <button class="btn" id="btn-post-announcement">Publish</button>
+        </div>
+
+        <div class="card">
+          <h2>Website settings</h2>
+          <div class="form-group">
+            <label for="setting-site-name">Website name</label>
+            <input type="text" id="setting-site-name" />
+          </div>
+          <div class="form-group">
+            <label for="setting-owner-code">New owner code (optional)</label>
+            <input type="password" id="setting-owner-code" placeholder="Leave blank to keep current" />
+          </div>
+          <button class="btn" id="btn-save-settings">Save settings</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>green games 2026</footer>
+
+  <script>
+    const DB_NAME = "GreenGamesStorage_v2";
+    const STORE_NAME = "games";
+    let db = null;
+
